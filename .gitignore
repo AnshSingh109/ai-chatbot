@@ -25,3 +25,10 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Local conversation history
+chat_history.json
+
+# Test audio files
+test_audio.wav
+*.wav

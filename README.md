@@ -21,52 +21,81 @@ uses a customizable system prompt to guide the assistant’s responses.
 > storage; the conversation may be lost when the Streamlit session
 > resets.
 
+### Intermediate Version – New Features
+
+- Adjustable AI Settings: Customize response creativity using a temperature slider.
+- Multiple Gemini Models: Switch between available Gemini models through the sidebar.
+- Persistent Chat History: Automatically save conversations locally using JSON storage.
+- Conversation Management: Rename, delete, load, pin, and unpin saved conversations.
+- Conversation Search: Search previously saved conversations by title.
+- Conversation Sorting: Sort saved conversations by recent, oldest, A–Z, and Z–A.
+- Conversation Statistics: View total conversations, pinned conversations, user messages, and AI responses.
+- Export Conversations: Download conversations in TXT and JSON formats.
+- Voice Input: Record questions and convert speech into text using OpenAI Whisper.
+- Editable Transcriptions: Review and edit transcribed text before sending it to the chatbot.
+- Voice Output: Listen to AI-generated responses using pyttsx3 text-to-speech.
+- Improved Chat Interface: Collapsible voice input, welcome screen, example prompts, and improved chat presentation.
+- Clear Chat: Clear the current conversation while retaining saved conversation history.
+
 ## Tech stack
 
 - Python
 - Streamlit
 - Google GenAI Python SDK (`google-genai`)
 - python-dotenv
+- openai-whisper
+- pyttsx3
 
 ## Project structure
 
-``` text
-ai-chatbot/
-├── app.py
-├── chatbot.py
-├── test_api.py
+```text
+P4-ai-chatbot/
+│
+├── notebooks/
+│   └── image1.png
+│
 ├── prompts/
 │   └── system_prompt.txt
-├── .env                 # Create locally; do not commit
+│
+├── app.py
+├── chatbot.py
+├── chat_storage.py
+├── voice_input.py
+├── voice_output.py
+│
+├── test_api.py
+├── test_voice.py
+│
 ├── .gitignore
-└── requirements.txt
+├── requirements.txt
+└── README.md
 ```
 
 ## Setup and installation
 
 ### 1. Clone the repository
 
-``` powershell
+```powershell
 git clone https://github.com/AnshSingh109/ai-chatbot.git
 cd ai-chatbot
 ```
 
 ### 2. Create and activate a virtual environment
 
-``` powershell
+```powershell
 python -m venv venv
 .\venv\Scripts\Activate.ps1
 ```
 
 On macOS or Linux, activate with:
 
-``` bash
+```bash
 source venv/bin/activate
 ```
 
 ### 3. Install dependencies
 
-``` powershell
+```powershell
 pip install -r requirements.txt
 ```
 
@@ -74,7 +103,7 @@ pip install -r requirements.txt
 
 Create a file named `.env` in the project root:
 
-``` env
+```env
 GEMINI_API_KEY=your_gemini_api_key_here
 ```
 
@@ -86,7 +115,7 @@ excludes `.env`.
 
 ### 5. Run the application
 
-``` powershell
+```powershell
 streamlit run app.py
 ```
 

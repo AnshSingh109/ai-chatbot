@@ -50,7 +50,7 @@ with open(PROMPT_PATH, "r", encoding="utf-8") as file:
 # 5. CHATBOT RESPONSE FUNCTION
 # ==========================================
 
-def get_response(question, history=None):
+def get_response(question, history=None, temperature=0.7, model_name=None):
 
     try:
         contents = []
@@ -86,9 +86,10 @@ def get_response(question, history=None):
 
         config = types.GenerateContentConfig(
             system_instruction=SYSTEM_PROMPT,
-            temperature=0.7
+            temperature=temperature
         )
 
+        selected_model=model_name or MODEL_NAME
         response = client.models.generate_content(
             model=MODEL_NAME,
             contents=contents,

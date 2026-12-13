@@ -1,4 +1,5 @@
-
 google-genai
 streamlit
 python-dotenv
+openai-whisper
+pyttsx3
